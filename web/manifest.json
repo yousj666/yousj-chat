@@ -1,0 +1,1 @@
+{"background_color":"#ffffff","description":"简洁的聊天应用","display":"standalone","icons":[{"purpose":"any","sizes":"512x512","src":"icon.svg","type":"image/svg+xml"}],"name":"Yousj Chat","orientation":"portrait","scope":"./","short_name":"Yousj Chat","start_url":"./index.html","theme_color":"#07C160"}
