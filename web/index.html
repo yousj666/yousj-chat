@@ -57,10 +57,13 @@
 
     <!-- 聊天列表 -->
     <div id="tab-chats" class="tab-page">
+      <div class="create-group-bar">
+        <button id="btn-create-group" class="btn-secondary" type="button">＋ 发起群聊</button>
+      </div>
       <div id="chat-list" class="list"></div>
       <div id="chats-empty" class="empty hidden">
-        <p>还没有好友</p>
-        <p class="empty-sub">去通讯录添加好友，开始聊天吧</p>
+        <p>还没有聊天</p>
+        <p class="empty-sub">去通讯录添加好友，或发起群聊</p>
       </div>
     </div>
 
@@ -116,7 +119,7 @@
   <section id="screen-chat" class="screen">
     <header class="chat-header">
       <button id="btn-back" class="btn-back" type="button">&#8249; 返回</button>
-      <div class="chat-title-wrap">
+      <div class="chat-title-wrap" id="chat-title-wrap">
         <h2 id="chat-title"></h2>
         <span id="chat-status" class="chat-status"></span>
       </div>
@@ -124,8 +127,65 @@
     </header>
     <div id="messages" class="messages"></div>
     <div class="chat-input">
+      <button id="btn-image" class="btn-image" type="button" title="发送图片">＋</button>
       <input id="input-msg" type="text" placeholder="发消息..." autocomplete="off">
       <button id="btn-send" class="btn-primary small" type="button">发送</button>
+      <input id="input-image" type="file" accept="image/*" class="hidden">
+    </div>
+  </section>
+
+  <!-- ===== 发起群聊 ===== -->
+  <section id="screen-group-create" class="screen">
+    <header class="chat-header">
+      <button id="btn-group-create-back" class="btn-back" type="button">&#8249; 返回</button>
+      <div class="chat-title-wrap">
+        <h2>发起群聊</h2>
+      </div>
+      <span class="chat-header-spacer"></span>
+    </header>
+    <div class="tab-page">
+      <div class="group-name-row">
+        <input id="input-group-name" type="text" placeholder="群聊名称" maxlength="30">
+      </div>
+      <div class="section-title">选择好友</div>
+      <div id="group-create-list" class="list"></div>
+      <div id="group-create-empty" class="empty hidden">
+        <p>还没有好友</p>
+        <p class="empty-sub">先去通讯录添加好友</p>
+      </div>
+      <div class="group-create-actions">
+        <button id="btn-group-create-submit" class="btn-primary" type="button">创建群聊</button>
+      </div>
+      <p id="group-create-msg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- ===== 群聊信息 ===== -->
+  <section id="screen-group-info" class="screen">
+    <header class="chat-header">
+      <button id="btn-group-info-back" class="btn-back" type="button">&#8249; 返回</button>
+      <div class="chat-title-wrap">
+        <h2>群聊信息</h2>
+      </div>
+      <span class="chat-header-spacer"></span>
+    </header>
+    <div class="tab-page">
+      <div class="profile">
+        <div class="avatar big group" id="group-info-avatar">群</div>
+        <div class="profile-name" id="group-info-name"></div>
+        <div class="profile-email" id="group-info-count"></div>
+      </div>
+      <div class="section-title">群成员</div>
+      <div id="group-info-members" class="list"></div>
+      <div class="section-title">添加成员</div>
+      <div id="group-info-add-list" class="list"></div>
+      <div id="group-info-add-empty" class="empty hidden">
+        <p>没有可添加的好友</p>
+      </div>
+      <div class="group-create-actions">
+        <button id="btn-group-leave" class="btn-danger" type="button">退出群聊</button>
+      </div>
+      <p id="group-info-msg" class="msg"></p>
     </div>
   </section>
 
